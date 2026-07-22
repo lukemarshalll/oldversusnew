@@ -173,14 +173,37 @@ section{padding:80px 0;}
 .redact-row .bar{
   font-family:'IBM Plex Mono', monospace;
   background:#0E0F0A;
-  color:#0E0F0A;
-  padding:2px 10px;
+  color:#0E0F0A;          /* hide the text */
+  padding:4px 10px;
   border-radius:2px;
-  transition:color 0.25s ease, background 0.25s ease;
-  flex-shrink:0;
+  min-width:170px;
+  transition:all .3s ease;
 }
-.redact-row.open .bar{ background:transparent; color:var(--stamp-red); }
-.redact-row .rest{color:var(--paper-dim); font-size:0.92rem;}
+
+.redact-row.open .bar{
+  background:transparent;
+  color:var(--stamp-red);
+}
+.redact-row .rest{
+    color:var(--paper-dim);
+    font-size:0.92rem;
+
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    margin-left:10px;
+
+    transition:
+        max-height .35s ease,
+        opacity .25s ease,
+        margin .25s ease;
+}
+
+.redact-row.open .rest{
+    max-height:100px;
+    opacity:1;
+    margin-left:18px;
+}
 .redact-hint{font-size:0.72rem; color:var(--olive-light); margin-top:10px; font-family:'IBM Plex Mono',monospace;}
 
 /* ---------- comparison cards ---------- */
